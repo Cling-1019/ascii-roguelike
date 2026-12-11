@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When the Mountain Calls — an ASCII roguelike</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #0d1117; }
+  body { display: flex; align-items: center; justify-content: center; min-height: 100vh; }
+  #game {
+    position: relative;
+    width: 1280px; height: 720px;
+    background: #0d1117; color: #e6edf3;
+    font-family: "IBM Plex Mono", "Cascadia Mono", Consolas, "Courier New", monospace;
+    overflow: hidden;
+  }
+  #topbar {
+    height: 44px; display: flex; align-items: center; justify-content: space-between;
+    padding: 0 16px; border-bottom: 1px solid #30363d;
+    font-size: 15px; letter-spacing: 1px;
+  }
+  #topbar .title { color: #f0c94c; font-weight: bold; font-size: 18px; letter-spacing: 2px; }
+  #topbar .topright { color: #8b949e; font-size: 13px; }
+  #main { display: flex; height: 560px; }
+  #mapwrap { padding: 10px 0 0 14px; }
+  #map {
+    margin: 0; font-size: 18px; line-height: 18px; letter-spacing: 0;
+    font-family: inherit; white-space: pre;
+  }
+  #panel {
+    flex: 1; padding: 8px 16px 0 20px; border-left: 1px solid #30363d;
+    font-size: 13px; line-height: 1.42; overflow: hidden;
+  }
+  #panel .label { color: #8b949e; display: inline-block; width: 74px; }
+  #panel .row { margin: 1px 0; }
+  #panel .indent { padding-left: 74px; color: #c9d1d9; }
+  #panel .muted { color: #8b949e; }
+  #panel .hl { color: #ffd700; font-weight: bold; }
+  #panel .sect { color: #f0c94c; font-weight: bold; margin-top: 6px; letter-spacing: 2px; font-size: 11px; }
+  #panel .clue { color: #7dd3fc; font-style: italic; margin: 4px 0; }
+  #panel .warnline { color: #f85149; font-weight: bold; margin: 4px 0; }
+  #logbar {
+    height: 96px; border-top: 1px solid #30363d; padding: 8px 16px;
+    font-size: 14px; line-height: 1.5; color: #c9d1d9; overflow: hidden;
+  }
+  #logbar div { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #overlay {
+    position: absolute; inset: 44px 0 0 0; display: none;
+    align-items: center; justify-content: center;
+    background: rgba(13, 17, 23, 0.90);
+  }
+  #overlay .card {
+    max-width: 760px; padding: 28px 36px; border: 1px solid #f0c94c;
+    background: #161b22; text-align: center;
+  }
+  #overlay h1 { color: #f0c94c; letter-spacing: 3px; margin: 0 0 10px 0; font-size: 30px; }
+  #overlay h2 { color: #f0c94c; letter-spacing: 3px; margin: 0 0 10px 0; font-size: 22px; }
+  #overlay h1.good { color: #3fb950; }
+  #overlay h1.bad { color: #f85149; }
+  #overlay p { margin: 8px 0; font-size: 15px; line-height: 1.6; }
+  #overlay .sub { color: #8b949e; }
+  #overlay .cta { color: #ffd700; font-weight: bold; margin-top: 16px; }
+  #overlay .muted { color: #8b949e; font-size: 13px; }
+  #status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+</style>
+</head>
+<body>
+<div id="game" aria-label="When the Mountain Calls: an ASCII roguelike. Move with arrow keys or WASD, bump a foe to attack."></div>
+<p id="status" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
